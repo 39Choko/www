@@ -3,6 +3,7 @@
   import Projects from './lib/Projects.svelte';
   import Contact  from './lib/Contact.svelte';
   import Oneko    from './lib/Oneko.svelte';
+  import LastFm   from './lib/LastFm.svelte';
 
   type Tab = 'about' | 'projects' | 'contact';
 
@@ -36,6 +37,11 @@
   </main>
 </div>
 
+<footer class="footer">
+  <LastFm />
+</footer>
+
+
 {#snippet tabContent()}
   {#if active === 'about'}
     <About />
@@ -58,6 +64,7 @@
     display: grid;
     place-items: center;
     padding: 1rem;
+    box-sizing: border-box;
   }
 
   .card {
@@ -65,6 +72,14 @@
     max-width: 620px;
     border: 1px solid #1a1a1a;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  }
+
+  .footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 50;
   }
 
   .card-header {
