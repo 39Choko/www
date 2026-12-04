@@ -11,79 +11,19 @@
     };
   }
 
-  interface ListenBrainzTrackMetadata {
-    track_name: string;
-    artist_name: string;
-    release_name?: string;
-    additional_info?: {
-      origin_url?: string;
-      recording_mbid?: string;
-    };
-    mbid_mapping?: {
-      recording_mbid?: string;
-    };
-  }
-
-  interface ListenBrainzListen {
-    playing_now?: boolean;
-    track_metadata: ListenBrainzTrackMetadata;
-  }
-
-  interface ListenBrainzResponse {
-    payload?: {
-      playing_now?: boolean;
-      listens?: ListenBrainzListen[];
-    };
-  }
-
-  const username = "39choko";
-  const profileUrl = `https://listenbrainz.org/user/${username}`;
-  const apiBase = `https://api.listenbrainz.org/1/user/${username}`;
+  const profileUrl = "https://listenbrainz.org/user/39choko";
 
   let track: Partial<TrackInfo> = {};
   let loading = true;
   let error: string | null = null;
 
-  function toTrackInfo(listen: ListenBrainzListen, nowplaying: boolean): TrackInfo {
-    const meta = listen.track_metadata;
-    const mbid =
-      meta.mbid_mapping?.recording_mbid ??
-      meta.additional_info?.recording_mbid;
-    const url =
-      meta.additional_info?.origin_url ||
-      (mbid ? `https://musicbrainz.org/recording/${mbid}` : profileUrl);
-
-    return {
-      nowplaying,
-      track: {
-        name: meta.track_name,
-        artist: meta.artist_name,
-        album: meta.release_name ?? "",
-        url,
-      },
-    };
-  }
-
-  async function fetchListenBrainz(endpoint: string): Promise<ListenBrainzResponse> {
-    const res = await fetch(`${apiBase}/${endpoint}`);
-    if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
-    return res.json();
-  }
-
   onMount(async () => {
     try {
-      const playingNowData = await fetchListenBrainz("playing-now");
-      const playingListen = playingNowData.payload?.listens?.[0];
-
-      if (playingNowData.payload?.playing_now && playingListen) {
-        track = toTrackInfo(playingListen, true);
-      } else {
-        const recentData = await fetchListenBrainz("listens?count=1");
-        const recentListen = recentData.payload?.listens?.[0];
-        if (recentListen) {
-          track = toTrackInfo(recentListen, false);
-        }
-      }
+      const res = await fetch(
+        "https://api.39choko.dev/listenbrainz/39choko/now-playing",
+      );
+      if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
+      track = await res.json();
     } catch (e) {
       error = (e as Error).message;
     } finally {
