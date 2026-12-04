@@ -3,7 +3,7 @@
   import Projects from './lib/Projects.svelte';
   import Contact  from './lib/Contact.svelte';
   import Oneko    from './lib/Oneko.svelte';
-  import LastFm   from './lib/LastFm.svelte';
+  import ListenBrainz from './lib/ListenBrainz.svelte';
 
   type Tab = 'about' | 'projects' | 'contact';
 
@@ -38,7 +38,7 @@
 </div>
 
 <footer class="footer">
-  <LastFm />
+  <ListenBrainz />
 </footer>
 
 
