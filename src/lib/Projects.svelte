@@ -2,7 +2,7 @@
   <p>
     <a href="https://discord.com/oauth2/authorize?client_id=1341807220500729969">Boicchi</a>
     - is a bot discord where you can download video from many platform like youtube, twitter and more!
-    (made with bun!! - under rework)
+    (made with node!!)
   </p>
   <p>
     <a href="https://github.com/39choko/Capybara">Capybara</a> - is a minecraft mod that adds a new
